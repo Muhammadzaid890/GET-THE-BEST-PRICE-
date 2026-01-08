@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Inquiry Form</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box; /* Crucial for padding/width alignment */
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h2>GET THE BEST PRICE OFFER</h2>
+        <form id="propertyForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. +123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label for="plotNumber">Plot Number</label>
+                <input type="text" id="plotNumber" name="plotNumber" placeholder="Enter plot identifier" required>
+            </div>
+
+            <div class="form-group">
+                <label for="details">Details</label>
+                <textarea id="details" name="details" rows="4" placeholder="Describe the property details..." required></textarea>
+            </div>
+
+            <button type="submit">Submit Entry</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('propertyForm').addEventListener('submit', function(event) {
+            // Stop the page from reloading on submit
+            event.preventDefault();
+
+            // Gather the data from the input fields
+            const userData = {
+                username: document.getElementById('username').value,
+                phone: document.getElementById('phone').value,
+                plotNumber: document.getElementById('plotNumber').value,
+                details: document.getElementById('details').value
+            };
+
+            // Display the result for testing purposes
+            console.log("Captured Data:", userData);
+            
+            alert("Success! Check the console (F12) to see the captured object.\n\nUser: " + userData.username);
+
+            // Clear the form fields after submission
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
